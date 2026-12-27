@@ -1,0 +1,29 @@
+// Loader independent part of Eki Lib: Minecraft (Mojang names) + the Architectury API.
+architectury {
+	common(rootProject.enabled_platforms.split(','))
+}
+
+base {
+	archivesName = "${rootProject.archives_base_name}-common"
+}
+
+dependencies {
+	// fabric-loader only for @Environment / Mixin annotations; no Fabric API here
+	modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+	modApi "dev.architectury:architectury:${rootProject.architectury_version}"
+}
+
+// the Mojang-named common jar for mods built on Eki Lib, common/build/libs/EkiLib-common-<version>.jar (from the remapped jar)
+remapJar {
+	archiveClassifier = 'full'
+}
+
+tasks.register('apiJar', Jar) {
+	dependsOn remapJar
+	archiveClassifier = null
+	from(remapJar.archiveFile.map { zipTree(it) }) {
+	}
+	manifest.from(remapJar.manifest)
+}
+
+assemble.dependsOn apiJar

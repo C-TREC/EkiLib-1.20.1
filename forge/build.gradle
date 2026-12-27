@@ -1,0 +1,75 @@
+// Forge loader part (Forge 47.x = Minecraft 1.20.1): @Mod class and Forge glue (com.chaos.eki_lib.forge),
+// META-INF/mods.toml and the jar forge/build/libs/EkiLib-forge-1201-<version>.jar.
+plugins {
+	id 'com.github.johnrengelman.shadow'
+}
+
+architectury {
+	platformSetupLoomIde()
+	forge()
+}
+
+base {
+	archivesName = "${rootProject.archives_base_name}-forge-1201"
+}
+
+configurations {
+	common
+	shadowCommon // common classes / resources go into this jar
+	compileClasspath.extendsFrom common
+	runtimeClasspath.extendsFrom common
+	developmentForge.extendsFrom common
+}
+
+
+dependencies {
+	forge "net.minecraftforge:forge:${rootProject.minecraft_version}-${rootProject.forge_version}"
+	modApi "dev.architectury:architectury-forge:${rootProject.architectury_version}"
+
+	common(project(path: ':common', configuration: 'namedElements')) { transitive false }
+	shadowCommon(project(path: ':common', configuration: 'transformProductionForge')) { transitive false }
+}
+
+processResources {
+	def version = project.version
+	inputs.property 'version', version
+
+	filesMatching('META-INF/mods.toml') {
+		expand 'version': version
+	}
+}
+
+shadowJar {
+	exclude 'fabric.mod.json'
+	exclude 'architectury.common.json'
+	configurations = [project.configurations.shadowCommon]
+	archiveClassifier = 'dev-shadow'
+	from(rootProject.file("LICENSE")) {
+		rename { "${it}_EkiLib" }
+	}
+}
+
+remapJar {
+	inputFile.set shadowJar.archiveFile
+	dependsOn shadowJar
+	archiveClassifier = null
+}
+
+jar {
+	archiveClassifier = 'dev'
+	from(rootProject.file('LICENSE')) {
+		rename { "${it}_EkiLib" }
+	}
+}
+
+sourcesJar {
+	def commonSources = project(':common').sourcesJar
+	dependsOn commonSources
+	from commonSources.archiveFile.map { zipTree(it) }
+}
+
+components.java {
+	withVariantsFromConfiguration(project.configurations.shadowRuntimeElements) {
+		skip()
+	}
+}

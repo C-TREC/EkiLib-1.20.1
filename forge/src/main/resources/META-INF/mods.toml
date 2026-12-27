@@ -1,0 +1,37 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/C-TREC/EkiLib-1.20.1/issues"
+
+[[mods]]
+modId = "eki_lib"
+version = "${version}"
+displayName = "Eki Lib"
+authors = "ChAoSUnItY"
+credits = "Minecraft 1.20.1 port by C-TREC"
+displayURL = "https://github.com/ChAoSUnItY/EkiLib"
+description = '''
+A minecraft library provides modern station system (station list, station tuner, ticket vendor, ticket gate, station nameplate). Minecraft 1.20.1 (Fabric / Forge) port based on ChAoSUnItY's Eki Lib 1.0.20 (Forge 1.16.5), modified under its MIT license; this is the Forge build.
+'''
+logoFile = "Eki_Lib_Logo.png"
+
+[[dependencies.eki_lib]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.eki_lib]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.20.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.eki_lib]]
+modId = "architectury"
+mandatory = true
+versionRange = "[9.2.14,)"
+ordering = "AFTER"
+side = "BOTH"
