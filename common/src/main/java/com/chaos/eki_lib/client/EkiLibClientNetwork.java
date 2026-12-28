@@ -13,8 +13,8 @@ import net.minecraft.network.FriendlyByteBuf;
 import java.util.List;
 
 /**
- * Client half of {@link PacketHandler}. Only touched from client code. Architectury NetworkManager: on Fabric the same
- * play channels as before (eki_lib:*), handled on the network thread, the work queued to the client thread.
+ * Client half of {@link PacketHandler}. Only touched from client code. Architectury NetworkManager: on Fabric
+ * play channels (eki_lib:*), handled on the network thread, the work queued to the client thread.
  */
 public class EkiLibClientNetwork {
     public static void init() {

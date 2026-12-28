@@ -59,7 +59,7 @@ public class TicketVendorScreen extends AbstractContainerScreen<TicketVendorCont
 
     @Override
     public void render(final GuiGraphics g, final int mouseX, final int mouseY, final float partialTicks) {
-        this.renderBackground(g); // 1.20.1: not part of Screen#render (as upstream)
+        this.renderBackground(g); // Screen#render does not draw it
         super.render(g, mouseX, mouseY, partialTicks);
         this.renderTooltip(g, mouseX, mouseY);
     }

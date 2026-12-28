@@ -73,7 +73,7 @@ public class ModifyStationScreen extends BaseScreen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTicks) {
-        this.renderBackground(g); // 1.20.1: not part of Screen#render (as upstream)
+        this.renderBackground(g); // Screen#render does not draw it
         super.render(g, mouseX, mouseY, partialTicks);
         g.drawCenteredString(this.font, this.title, this.width / 2, this.height / 2 - 130, 16777215);
         g.drawCenteredString(this.font, Component.translatable("eki_lib.station.name"), this.width / 2, this.height / 2 - 110, 16777215);

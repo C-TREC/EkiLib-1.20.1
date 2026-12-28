@@ -28,8 +28,8 @@ public class TileEntityHandler {
     }
 
     /**
-     * Port addition: upstream only marked the tile entity dirty, so other players saw a new binding after a chunk
-     * reload. Sends the block entity update packet to the watching clients (server side only).
+     * Sends the block entity update packet to the watching clients (server side only). Marking it dirty alone would show
+     * a new binding to other players only after a chunk reload.
      */
     public static void syncToClients(BlockEntity te) {
         if (te.getLevel() != null && !te.getLevel().isClientSide())
